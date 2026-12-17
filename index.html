@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WHAT WOULD YOU DO? – اختار مصيرك</title>
+<style>
+:root{--bg:#1a0b2e;--card:#2a1450;--card2:#3a1d6e;--orange:#ff8c1a;--neon:#c44dff;--pink:#ff4d8d;--teal:#2ee6c8;--txt:#fff6ea;--mut:#d3b8ff}
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:radial-gradient(1000px 600px at 80% -10%,#5b21b6aa,transparent),radial-gradient(800px 500px at 0% 110%,#ff8c1a33,transparent),linear-gradient(180deg,#1a0b2e,#2d1155);color:var(--txt);min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:14px}
+h1{text-align:center;margin:10px 0 2px;font-size:2.1rem;letter-spacing:.5px}
+h1 .en{background:linear-gradient(90deg,var(--orange),var(--pink),var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:2px solid #55308f;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #0007}
+input,select{width:100%;padding:12px;border-radius:10px;border:2px solid #55308f;background:#1a0b2e;color:var(--txt);font-size:1rem;margin:6px 0}
+button{background:linear-gradient(90deg,var(--orange),#ffb347);color:#3a1c00;border:0;border-radius:12px;padding:12px 18px;font-size:1rem;font-weight:800;cursor:pointer;margin:4px}
+button.alt{background:linear-gradient(90deg,var(--neon),var(--pink));color:#fff}
+button.ghost{background:#ffffff22;color:var(--txt)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.avatars{display:flex;gap:6px;flex-wrap:wrap}
+.avatars button{font-size:1.5rem;padding:6px 10px;background:#ffffff18}
+.avatars button.sel{outline:3px solid var(--orange)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mode{background:var(--card2);border:3px solid transparent;border-radius:14px;padding:10px;cursor:pointer;text-align:center}
+.mode.sel{border-color:var(--orange)}
+.mode .ic{font-size:1.8rem}.mode b{display:block;margin:4px 0}.mode small{color:var(--mut);line-height:1.5}
+.players{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card2);border:2px solid #55308f;border-radius:99px;padding:6px 14px;font-weight:700}
+.chip.me{border-color:var(--teal)}.chip .sc{color:var(--orange)}
+.chip.teamA{border-color:#38bdf8}.chip.teamB{border-color:var(--pink)}
+.qcard{background:linear-gradient(160deg,#3a1d6e,#24104a);border:2px solid var(--neon);border-radius:18px;padding:20px;text-align:center;box-shadow:0 0 24px #c44dff44}
+.qcard .cat{color:var(--teal);font-weight:800}
+.qcard h2{margin:10px 0;font-size:1.5rem;line-height:1.6}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+.choice{background:#ffffff14;border:3px solid #6d3fc0;color:var(--txt);padding:16px;font-size:1.05rem}
+.choice.sel{border-color:var(--orange);background:#ff8c1a33;box-shadow:0 0 14px #ff8c1a66}
+.choice.right{border-color:var(--teal);background:#2ee6c833}
+.bar{height:12px;background:#0008;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--orange));transition:width .25s linear}
+.badge{background:#0006;border-radius:99px;padding:2px 12px;font-size:.9rem;font-weight:700}
+.twist{background:linear-gradient(90deg,#ff4d8d33,#c44dff33);border:2px dashed var(--pink);border-radius:14px;padding:10px;text-align:center;font-weight:800;margin:10px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ffffff22;text-align:start}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:18px 0;text-align:center}
+.pod{background:var(--card2);border-radius:14px 14px 0 0;padding:14px 10px;min-width:100px}
+.pod .face{font-size:2.4rem}.pod.p1{height:170px;border:3px solid gold}.pod.p2{height:130px}.pod.p3{height:105px}
+.chatbox{max-height:180px;overflow:auto;background:#0005;border-radius:12px;padding:10px;line-height:1.7}
+.react button{font-size:1.3rem;padding:6px 10px;background:#ffffff18}
+.log{max-height:110px;overflow:auto;font-size:.92rem;color:var(--mut);line-height:1.7}
+.toast{position:fixed;bottom:16px;right:16px;left:16px;text-align:center;z-index:20}
+.toast span{background:#000d;padding:10px 18px;border-radius:99px}
+.hidden{display:none!important}
+.codebig{font-size:2rem;font-weight:900;letter-spacing:6px;color:var(--orange)}
+@media(max-width:600px){h1{font-size:1.5rem}.qcard h2{font-size:1.2rem}button{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:flex-end">
+    <button class="ghost" id="soundBtn">🔊</button>
+    <button class="ghost" id="langBtn">English</button>
+  </div>
+  <h1><span class="en">WHAT WOULD YOU DO?</span><br>🤔 اختار مصيرك</h1>
+  <p class="sub" id="tagline"></p>
+
+  <section id="home">
+    <div class="card">
+      <label id="nameLbl"></label>
+      <input id="name" maxlength="24">
+      <label id="avatarLbl"></label>
+      <div class="avatars" id="avatars"></div>
+      <p class="sub" id="profileLine" style="text-align:start;margin-top:10px"></p>
+    </div>
+    <div class="card">
+      <h3 id="createTitle"></h3>
+      <div class="modes" id="modes"></div>
+      <div id="customBox" class="hidden">
+        <div class="row">
+          <div class="grow"><label id="roundsLbl"></label><input id="cRounds" type="number" min="3" max="15" value="5"></div>
+          <div class="grow"><label id="timerLbl"></label><select id="cTimer"></select></div>
+          <div class="grow"><label id="catLbl"></label><select id="cCat"></select></div>
+        </div>
+      </div>
+      <button id="createBtn"></button>
+      <p><small id="guestNote" style="color:var(--mut)"></small></p>
+    </div>
+    <div class="card">
+      <h3 id="joinTitle"></h3>
+      <div class="row">
+        <div class="grow"><input id="joinCode" maxlength="4" style="text-transform:uppercase;letter-spacing:4px;text-align:center"></div>
+        <button class="alt" id="joinBtn"></button>
+      </div>
+      <button class="ghost hidden" id="reconnectBtn"></button>
+    </div>
+    <div class="card">
+      <h3 id="howTitle"></h3>
+      <p id="howText" style="line-height:1.9"></p>
+    </div>
+  </section>
+
+  <section id="roomSec" class="hidden">
+    <div id="roomMain"></div>
+    <div class="card">
+      <h3 id="chatTitle"></h3>
+      <div class="chatbox" id="chatBox"></div>
+      <div class="row">
+        <div class="grow"><input id="chatInput" maxlength="200"></div>
+        <button id="chatSend"></button>
+      </div>
+      <div class="react" id="reactRow"></div>
+      <div class="log" id="logBox"></div>
+    </div>
+    <button class="ghost" id="leaveBtn"></button>
+  </section>
+</div>
+<div class="toast hidden" id="toast"><span></span></div>
+
+<script>
+'use strict';
+const AVATARS=['🦊','🐼','🦁','🐸','🦉','🐙','🦄','🐯','🐰','🦖','🐳','🦩'];
+const REACTIONS=['😂','🔥','👏','😱','🤔','👍','🎉','😎','🙈','💀','🍕','❤️'];
+const CATS={food:['🍕 أكل','🍕 Food'],money:['💰 فلوس','💰 Money'],travel:['✈️ سفر','✈️ Travel'],friends:['👯 صحاب','👯 Friends'],work:['💼 شغل','💼 Work'],family:['🏠 عيلة','🏠 Family'],tech:['📱 تكنولوجيا','📱 Tech'],adventure:['🧗 مغامرة','🧗 Adventure'],ethics:['⚖️ أخلاقيات','⚖️ Ethics-lite'],funny:['😂 ضحك','😂 Funny']};
+const MODES={
+ classic:{ic:'🎯',ar:['كلاسيك','الكل يجاوب سرًا ويتوقع إجابات الباقيين'],en:['Classic','Everyone answers secretly, then predicts the others']},
+ hotseat:{ic:'🔥',ar:['الكرسي السخن','واحد بس يجاوب والباقيين يتوقعوه، وبيتبدل كل جولة'],en:['Hot Seat','One target answers, everyone predicts them, rotating each round']},
+ team:{ic:'⚔️',ar:['معركة الفرق','فريقين، بتتوقع الفريق المنافس بس (٤ لاعبين على الأقل)'],en:['Team Battle','Two teams, predict only the opposing team (4+ players)']},
+ speed:{ic:'⚡',ar:['سرعة','نفس الكلاسيك بس ١٠ ثواني بس لكل مرحلة'],en:['Speed','Classic rules with only 10 seconds per phase']},
+ chaos:{ic:'🌀',ar:['فوضى','تويست عشوائي كل جولة: نقاط مضاعفة، توقع معكوس، جاكبوت…'],en:['Chaos','A random twist each round: double points, reversed, jackpot…']},
+ custom:{ic:'🛠️',ar:['مخصص','صاحب الغرفة يختار الجولات والوقت والتصنيف'],en:['Custom','Host picks rounds, timer and category']},
+};
+const TWISTS={
+ double:['✖️٢ نقاط مضاعفة!','✖️2 Double points!'],
+ reversed:['🔄 توقع معكوس: بتكسب لو توقعك مختلف عن الإجابة!','🔄 Reversed: you score when your prediction does NOT match!'],
+ jackpot:['💎 جاكبوت: التوقع الصح بـ٢٥٠ نقطة!','💎 Jackpot: a correct prediction pays 250!'],
+ frenzy:['🔥 حماس الستريك: بونص الستريك مضاعف لحد ١٠٠!','🔥 Streak frenzy: streak bonus doubled, up to 100!'],
+};
+const T={
+ ar:{tagline:'جاوب سرًا… وتوقع صحابك هيختاروا إيه! اللي يعرف صحابه أكتر يكسب 🎉',name:'اسمك',avatar:'اختار شخصيتك',create:'اعمل غرفة خاصة',join:'ادخل غرفة بكود',joinBtn:'دخول',createBtn:'إنشاء الغرفة 🎮',guest:'دخول كضيف بالاسم بس — مفيش حسابات في النسخة دي.',rounds:'عدد الجولات (٣–١٥)',timer:'وقت كل مرحلة (ثانية)',cat:'التصنيف',allCats:'كل التصنيفات',how:'إزاي تلعب؟',howText:'١) كل جولة بيظهر موقف واختيارات، وكل واحد يجاوب سرًا. ٢) بعدين تتوقع كل واحد من صحابك اختار إيه. ٣) الكشف: التوقع الصح بـ١٠٠ نقطة، وسلسلة الجولات الصح (ستريك) بتدي بونص لحد +٥٠. الإجابات سرية على السيرفر ومبتظهرش لحد قبل الكشف.',chat:'💬 الشات والريأكشنات',send:'ابعت',leave:'اخرج من الغرفة',reconnect:'ارجع لغرفتك اللي فاتت',profile:(g,w,b)=>'بروفايلك المحلي: '+g+' ماتش • '+w+' فوز • أعلى سكور '+b,code:'كود الغرفة',share:'ابعت الكود لصحابك عشان يدخلوا',players:'اللاعبين',start:'ابدأ الماتش ▶️',waitingHost:'مستنيين صاحب الغرفة يبدأ…',needMore:'محتاج لاعب تاني على الأقل (٢–١٢ لاعب)',round:'الجولة',of:'من',answering:'جاوب سرًا 🤫 محدش هيشوف اختيارك قبل الكشف',predicting:'توقع صحابك اختاروا إيه 🔮',waitingAnswers:'مستنيين الباقيين يجاوبوا…',hotseatWait:n=>'🔥 '+n+' على الكرسي السخن وبيجاوب… استعد تتوقعه!',youHotseat:'🔥 انت على الكرسي السخن! جاوب بصدق… أو اخدعهم 😏',predictOf:n=>'توقع إجابة '+n,reveal:'🎉 الكشف!',next:'الجولة اللي بعدها ▶️',finish:'شوف المنصة 🏆',waitingNext:'مستنيين صاحب الغرفة يكمّل…',finished:'🏆 خلص الماتش!',winner:'البطل',rematch:'ماتش تاني 🔁',standings:'الترتيب',player:'لاعب',answer:'إجابته',gain:'كسب',correct:'توقع صح',streak:'ستريك',teamA:'الفريق الأزرق 🔵',teamB:'الفريق الوردي 🩷',teamWin:t=>'الفريق الكسبان: '+t,draw:'تعادل بين الفريقين!',noAnswer:'مجاوبش',mode:'الوضع',changeMode:'غيّر الوضع (قبل البداية)',apply:'تطبيق',host:'صاحب الغرفة',you:'انت',answered:'جاوب ✅',thinking:'بيفكر… 🤔',predDone:'خلّص توقعاته ✅',sec:'ثانية',mystery:'بونص الغموض',enterName:'اكتب اسمك الأول',enterCode:'اكتب كود الغرفة',chatPh:'اكتب رسالة…',namePh:'مثال: كريم',codePh:'ABCD'},
+ en:{tagline:'Answer secretly… then predict what your friends chose! Whoever knows their friends best wins 🎉',name:'Your name',avatar:'Pick your avatar',create:'Create a private room',join:'Join a room by code',joinBtn:'Join',createBtn:'Create room 🎮',guest:'Guest nickname only — no accounts in this version.',rounds:'Rounds (3–15)',timer:'Seconds per phase',cat:'Category',allCats:'All categories',how:'How to play',howText:'1) Each round shows a dilemma; everyone answers secretly. 2) Then predict what each friend chose. 3) Reveal: +100 per correct prediction, and a streak of scoring rounds adds a bonus up to +50. Answers are secret on the server and never shown before the reveal.',chat:'💬 Chat & reactions',send:'Send',leave:'Leave room',reconnect:'Return to your last room',profile:(g,w,b)=>'Local profile: '+g+' games • '+w+' wins • best score '+b,code:'Room code',share:'Send the code to your friends so they can join',players:'Players',start:'Start match ▶️',waitingHost:'Waiting for the host to start…',needMore:'Need at least one more player (2–12 players)',round:'Round',of:'of',answering:'Answer secretly 🤫 nobody sees your choice before the reveal',predicting:'Predict what your friends chose 🔮',waitingAnswers:'Waiting for the others to answer…',hotseatWait:n=>'🔥 '+n+' is on the hot seat answering… get ready to predict them!',youHotseat:'🔥 You are on the hot seat! Answer honestly… or bluff them 😏',predictOf:n=>'Predict '+n+'\'s answer',reveal:'🎉 The reveal!',next:'Next round ▶️',finish:'See the podium 🏆',waitingNext:'Waiting for the host to continue…',finished:'🏆 Match finished!',winner:'Champion',rematch:'Rematch 🔁',standings:'Standings',player:'Player',answer:'Answer',gain:'Gained',correct:'Correct',streak:'Streak',teamA:'Blue team 🔵',teamB:'Pink team 🩷',teamWin:t=>'Winning team: '+t,draw:'The teams drew!',noAnswer:'No answer',mode:'Mode',changeMode:'Change mode (before start)',apply:'Apply',host:'Host',you:'You',answered:'Answered ✅',thinking:'Thinking… 🤔',predDone:'Predictions done ✅',sec:'s',mystery:'Mystery bonus',enterName:'Enter your name first',enterCode:'Enter the room code',chatPh:'Type a message…',namePh:'e.g. Kareem',codePh:'ABCD'},
+};
+let lang=localStorage.getItem('wwyd_lang')||'ar';
+let soundOn=localStorage.getItem('wwyd_sound')!=='0';
+let avatar=localStorage.getItem('wwyd_avatar')||AVATARS[0];
+let selMode='classic';
+let session=null; try{session=JSON.parse(localStorage.getItem('wwyd_session')||'null')}catch(e){}
+let room=null, prevPhase=null, pollTimer=null, audioCtx=null;
+const $=id=>document.getElementById(id);
+const t=()=>T[lang];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const el=$('toast');el.querySelector('span').textContent=msg;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),3200)}
+function beep(f,d){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f||660;o.type='sine';g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(d||.18));o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(d||.18))}catch(e){}}
+async function api(body){
+  const r=await fetch('/api/game',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.error||'error');
+  return j.data;
+}
+function profile(){try{return JSON.parse(localStorage.getItem('wwyd_profile')||'{"games":0,"wins":0,"best":0}')}catch(e){return{games:0,wins:0,best:0}}}
+function renderProfile(){const p=profile();$('profileLine').textContent=t().profile(p.games,p.wins,p.best)}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('langBtn').textContent=lang==='ar'?'English':'العربي';
+  $('soundBtn').textContent=soundOn?'🔊':'🔇';
+  $('tagline').textContent=t().tagline;$('nameLbl').textContent=t().name;$('avatarLbl').textContent=t().avatar;
+  $('name').placeholder=t().namePh;$('joinCode').placeholder=t().codePh;
+  $('createTitle').textContent=t().create;$('joinTitle').textContent=t().join;
+  $('createBtn').textContent=t().createBtn;$('joinBtn').textContent=t().joinBtn;
+  $('guestNote').textContent=t().guest;$('roundsLbl').textContent=t().rounds;$('timerLbl').textContent=t().timer;$('catLbl').textContent=t().cat;
+  $('howTitle').textContent=t().how;$('howText').textContent=t().howText;
+  $('chatTitle').textContent=t().chat;$('chatSend').textContent=t().send;$('chatInput').placeholder=t().chatPh;
+  $('leaveBtn').textContent=t().leave;$('reconnectBtn').textContent=t().reconnect;
+  $('avatars').innerHTML=AVATARS.map(a=>'<button data-av="'+a+'" class="'+(a===avatar?'sel':'')+'">'+a+'</button>').join('');
+  $('modes').innerHTML=Object.keys(MODES).map(m=>'<div class="mode '+(m===selMode?'sel':'')+'" data-mode="'+m+'"><div class="ic">'+MODES[m].ic+'</div><b>'+MODES[m][lang][0]+'</b><small>'+MODES[m][lang][1]+'</small></div>').join('');
+  $('customBox').classList.toggle('hidden',selMode!=='custom');
+  $('cTimer').innerHTML=[10,15,20,30,45,60].map(s=>'<option '+(s===30?'selected':'')+'>'+s+'</option>').join('');
+  $('cCat').innerHTML='<option value="all">'+t().allCats+'</option>'+Object.keys(CATS).map(c=>'<option value="'+c+'">'+CATS[c][lang==='ar'?0:1]+'</option>').join('');
+  $('reactRow').innerHTML=REACTIONS.map(e=>'<button data-react="'+e+'">'+e+'</button>').join('');
+  $('reconnectBtn').classList.toggle('hidden',!session);
+  renderProfile();
+  if(room)renderRoom();
+}
+function enterRoom(data){
+  session={code:data.code,playerId:data.playerId,secret:data.secret};
+  localStorage.setItem('wwyd_session',JSON.stringify(session));
+  room=data.room;prevPhase=room.phase;
+  $('home').classList.add('hidden');$('roomSec').classList.remove('hidden');
+  renderRoom();startPolling();
+}
+function leaveRoom(){
+  session=null;room=null;localStorage.removeItem('wwyd_session');
+  clearInterval(pollTimer);
+  $('roomSec').classList.add('hidden');$('home').classList.remove('hidden');applyLang();
+}
+async function act(body){
+  try{const d=await api(Object.assign({},session,body));if(d.room){onRoom(d.room)}return d}
+  catch(e){toast(e.message);throw e}
+}
+function onRoom(r){
+  if(prevPhase&&r.phase!==prevPhase){beep(r.phase==='reveal'?880:r.phase==='finished'?1046:660,.22)}
+  if(r.phase==='finished'&&prevPhase!=='finished'){
+    const key=r.code+'|'+r.standings.map(s=>s.id+':'+s.score).join(',');
+    if(localStorage.getItem('wwyd_counted')!==key){
+      localStorage.setItem('wwyd_counted',key);
+      const p=profile();const me=r.players.find(x=>x.id===session.playerId);
+      p.games++;if(r.winner&&r.winner.id===session.playerId)p.wins++;
+      if(me)p.best=Math.max(p.best,me.score);
+      localStorage.setItem('wwyd_profile',JSON.stringify(p));
+    }
+  }
+  prevPhase=r.phase;room=r;renderRoom();
+}
+function startPolling(){
+  clearInterval(pollTimer);
+  pollTimer=setInterval(async()=>{if(!session)return;try{const d=await api(Object.assign({},session,{action:'state'}));onRoom(d.room)}catch(e){}},1250);
+}
+function me(){return room.players.find(p=>p.id===session.playerId)}
+function isHost(){return room.hostId===session.playerId}
+function qText(){return room.question?(lang==='ar'?room.question.ar:room.question.en):''}
+function choiceText(c){return lang==='ar'?c.ar:c.en}
+function timerHtml(){
+  if(!room.phaseEndsAt)return'';
+  const left=Math.max(0,Math.round((room.phaseEndsAt-Date.now())/1000));
+  const total=room.settings.timer;
+  return '<div class="row"><span class="badge">⏱️ <span id="tLeft">'+left+'</span> '+t().sec+'</span></div><div class="bar"><i id="tBar" style="width:'+Math.min(100,left/total*100)+'%"></i></div>';
+}
+setInterval(()=>{if(room&&room.phaseEndsAt&&$('tLeft')){const left=Math.max(0,Math.round((room.phaseEndsAt-Date.now())/1000));$('tLeft').textContent=left;$('tBar').style.width=Math.min(100,left/room.settings.timer*100)+'%'}},250);
+function playersHtml(){
+  return '<div class="players">'+room.players.map(p=>{
+    let st='';
+    if(room.phase==='answering')st=' • '+(p.hasAnswered?t().answered:t().thinking);
+    return '<span class="chip '+(p.id===session.playerId?'me':'')+(p.team?' team'+p.team:'')+'">'+p.avatar+' '+esc(p.name)+(p.id===session.playerId?' ('+t().you+')':'')+(p.isHost?' 👑':'')+' <span class="sc">'+p.score+'</span>'+(p.streak>1?' 🔥'+p.streak:'')+st+'</span>';
+  }).join('')+'</div>';
+}
+function headerHtml(){
+  return '<div class="card"><div class="row"><div class="grow"><div>'+t().code+'</div><div class="codebig">'+room.code+'</div><small style="color:var(--mut)">'+t().share+'</small></div>'
+    +'<div><span class="badge">'+MODES[room.mode].ic+' '+MODES[room.mode][lang][0]+'</span> '
+    +(room.phase!=='lobby'?'<span class="badge">'+t().round+' '+room.round+' '+t().of+' '+room.roundsTotal+'</span>':'')
+    +(room.teamScores?' <span class="badge">🔵 '+room.teamScores.A+' — '+room.teamScores.B+' 🩷</span>':'')
+    +'</div></div>'+playersHtml()+timerHtml()+'</div>';
+}
+function questionHtml(){
+  if(!room.question)return'';
+  return '<div class="qcard"><div class="cat">'+CATS[room.question.category][lang==='ar'?0:1]+'</div><h2>'+esc(qText())+'</h2></div>'
+    +(room.twist?'<div class="twist">'+TWISTS[room.twist][lang==='ar'?0:1]+'</div>':'');
+}
+function renderRoom(){
+  if(!room)return;
+  let h=headerHtml();
+  const myId=session.playerId;
+  if(room.phase==='lobby'){
+    h+='<div class="card"><h3>'+t().players+' ('+room.players.length+'/12)</h3>';
+    if(isHost()){
+      h+='<label>'+t().changeMode+'</label><div class="row"><div class="grow"><select id="lobbyMode">'
+        +Object.keys(MODES).map(m=>'<option value="'+m+'"'+(m===room.mode?' selected':'')+'>'+MODES[m].ic+' '+MODES[m][lang][0]+'</option>').join('')
+        +'</select></div><button class="ghost" id="applyMode">'+t().apply+'</button></div>';
+      h+='<button id="startBtn" '+(room.players.length<2?'disabled':'')+'>'+t().start+'</button>';
+      if(room.players.length<2)h+='<p>'+t().needMore+'</p>';
+    }else h+='<p>'+t().waitingHost+'</p>';
+    h+='</div>';
+  }else if(room.phase==='answering'){
+    const iAnswer=room.mode!=='hotseat'||room.targetId===myId;
+    const target=room.players.find(p=>p.id===room.targetId);
+    h+='<div class="card"><h3>'+(room.mode==='hotseat'?(iAnswer?t().youHotseat:t().hotseatWait(target?target.name:'')):t().answering)+'</h3>'+questionHtml();
+    if(iAnswer){
+      h+='<div class="choices">'+room.question.choices.map((c,i)=>'<button class="choice '+(room.myAnswer===i?'sel':'')+'" data-answer="'+i+'">'+esc(choiceText(c))+'</button>').join('')+'</div>';
+      if(room.myAnswer!==null)h+='<p>'+t().waitingAnswers+'</p>';
+    }
+    h+='</div>';
+  }else if(room.phase==='predicting'){
+    h+='<div class="card"><h3>'+t().predicting+'</h3>'+questionHtml();
+    const targets=room.players.filter(p=>p.id!==myId&&p.hasAnswered&&(room.mode!=='team'||p.team!==me().team));
+    if(room.mode==='hotseat'&&room.targetId===myId)h+='<p>'+t().waitingAnswers+'</p>';
+    for(const tg of targets){
+      h+='<h4>'+t().predictOf(tg.avatar+' '+esc(tg.name))+'</h4><div class="choices">'
+        +room.question.choices.map((c,i)=>'<button class="choice '+(room.myPredictions[tg.id]===i?'sel':'')+'" data-predict="'+tg.id+':'+i+'">'+esc(choiceText(c))+'</button>').join('')+'</div>';
+    }
+    h+='</div>';
+  }else if(room.phase==='reveal'||room.phase==='finished'){
+    if(room.phase==='finished'){
+      const top=room.standings.slice(0,3);
+      const order=[top[1],top[0],top[2]].filter(Boolean);
+      h+='<div class="card"><h3 style="text-align:center">'+t().finished+'</h3><div class="podium">'
+        +order.map(s=>{const rank=room.standings.indexOf(s)+1;return '<div class="pod p'+rank+'"><div class="face">'+s.avatar+'</div><div>'+(rank===1?'👑 ':'')+esc(s.name)+'</div><b>'+s.score+'</b><div>'+'#'+rank+'</div></div>'}).join('')
+        +'</div>';
+      if(room.teamScores)h+='<p style="text-align:center;font-weight:800">'+(room.teamScores.A===room.teamScores.B?t().draw:t().teamWin(room.teamScores.A>room.teamScores.B?t().teamA:t().teamB))+' (🔵 '+room.teamScores.A+' — '+room.teamScores.B+' 🩷)</p>';
+      h+='</div>';
+    }
+    h+='<div class="card"><h3>'+t().reveal+'</h3>'+questionHtml()+'<table><tr><th>'+t().player+'</th><th>'+t().answer+'</th><th>'+t().correct+'</th><th>'+t().gain+'</th><th>'+t().streak+'</th></tr>';
+    for(const p of room.players){
+      const ans=room.reveal?room.reveal.answers[p.id]:undefined;
+      const g=room.reveal?room.reveal.gains[p.id]:null;
+      h+='<tr><td>'+p.avatar+' '+esc(p.name)+(p.team?' ('+p.team+')':'')+'</td><td>'+(ans===undefined?t().noAnswer:esc(choiceText(room.question.choices[ans])))+'</td><td>'+(g?g.correct+'/'+g.made:'')+'</td><td><b>+'+(g?g.total:0)+'</b>'+(g&&g.bonus?' ('+t().streak+' +'+g.bonus+')':'')+(g&&g.mystery?' ('+t().mystery+' +'+g.mystery+')':'')+'</td><td>'+(p.streak>0?'🔥'+p.streak:'—')+'</td></tr>';
+    }
+    h+='</table><h4>'+t().standings+'</h4><table>'+room.standings.map((s,i)=>'<tr><td>#'+(i+1)+'</td><td>'+s.avatar+' '+esc(s.name)+'</td><td><b>'+s.score+'</b></td></tr>').join('')+'</table>';
+    if(room.phase==='reveal')h+=isHost()?'<button id="nextBtn">'+(room.round>=room.roundsTotal?t().finish:t().next)+'</button>':'<p>'+t().waitingNext+'</p>';
+    if(room.phase==='finished')h+=isHost()?'<button id="rematchBtn">'+t().rematch+'</button>':'<p>'+t().waitingHost+'</p>';
+    h+='</div>';
+  }
+  $('roomMain').innerHTML=h;
+  $('chatBox').innerHTML=room.chat.map(m=>'<div>'+m.avatar+' <b>'+esc(m.name)+':</b> '+esc(m.text)+'</div>').join('')||'—';
+  $('chatBox').scrollTop=$('chatBox').scrollHeight;
+  $('logBox').innerHTML=room.log.map(l=>'<div>'+esc(l.text)+'</div>').join('')
+    +(room.reactions.length?'<div>'+room.reactions.map(r=>r.emoji+' '+esc(r.name)).join(' • ')+'</div>':'');
+  const sb=$('startBtn');if(sb)sb.onclick=()=>act({action:'start'}).catch(()=>{});
+  const nb=$('nextBtn');if(nb)nb.onclick=()=>act({action:'next'}).catch(()=>{});
+  const rb=$('rematchBtn');if(rb)rb.onclick=()=>act({action:'rematch'}).catch(()=>{});
+  const am=$('applyMode');if(am)am.onclick=()=>act({action:'setMode',mode:$('lobbyMode').value}).catch(()=>{});
+  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{beep(520,.1);act({action:'answer',choice:+b.dataset.answer}).catch(()=>{})});
+  document.querySelectorAll('[data-predict]').forEach(b=>b.onclick=()=>{const[tg,ch]=b.dataset.predict.split(':');beep(580,.1);act({action:'predict',targetId:tg,choice:+ch}).catch(()=>{})});
+}
+document.addEventListener('click',e=>{
+  const av=e.target.closest('[data-av]');if(av){avatar=av.dataset.av;localStorage.setItem('wwyd_avatar',avatar);applyLang();return}
+  const md=e.target.closest('[data-mode]');if(md){selMode=md.dataset.mode;applyLang();return}
+  const rc=e.target.closest('[data-react]');if(rc&&session){act({action:'reaction',emoji:rc.dataset.react}).catch(()=>{});return}
+});
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('wwyd_lang',lang);applyLang()};
+$('soundBtn').onclick=()=>{soundOn=!soundOn;localStorage.setItem('wwyd_sound',soundOn?'1':'0');applyLang();beep(660,.12)};
+$('createBtn').onclick=async()=>{
+  const name=$('name').value.trim();if(!name)return toast(t().enterName);
+  localStorage.setItem('wwyd_name',name);
+  const settings=selMode==='custom'?{rounds:+$('cRounds').value,timer:+$('cTimer').value,category:$('cCat').value}:undefined;
+  try{enterRoom(await api({action:'create',name,avatar,mode:selMode,settings}))}catch(e){toast(e.message)}
+};
+$('joinBtn').onclick=async()=>{
+  const name=$('name').value.trim();if(!name)return toast(t().enterName);
+  const code=$('joinCode').value.trim().toUpperCase();if(code.length!==4)return toast(t().enterCode);
+  localStorage.setItem('wwyd_name',name);
+  try{enterRoom(await api({action:'join',name,avatar,code}))}catch(e){toast(e.message)}
+};
+$('reconnectBtn').onclick=async()=>{
+  if(!session)return;
+  try{const d=await api(Object.assign({},session,{action:'state'}));enterRoom({code:session.code,playerId:session.playerId,secret:session.secret,room:d.room})}
+  catch(e){toast(e.message);leaveRoom()}
+};
+$('leaveBtn').onclick=leaveRoom;
+$('chatSend').onclick=sendChat;
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+function sendChat(){const v=$('chatInput').value.trim();if(!v||!session)return;$('chatInput').value='';act({action:'chat',text:v}).catch(()=>{})}
+$('name').value=localStorage.getItem('wwyd_name')||'';
+applyLang();
+</script>
+</body>
+</html>

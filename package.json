@@ -1,0 +1,1 @@
+{"author":"Kareem Mohamed Fawzy","description":"WHAT WOULD YOU DO? – اختار مصيرك: Arabic-first party game — answer dilemmas secretly, predict your friends, win on points","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"what-would-you-do","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"version":"1.0.0"}
